@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Overload</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#050505;
+  color:#00ff66;
+  font-family:monospace;
+  height:100vh;
+  overflow:hidden;
+}
+#screen{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+h1{
+  font-size:30px;
+  animation:blink .25s infinite;
+}
+#bar{
+  width:85%;
+  max-width:450px;
+  height:25px;
+  border:2px solid #00ff66;
+  margin:20px;
+}
+#fill{
+  width:0%;
+  height:100%;
+  background:#00ff66;
+}
+#percent{
+  font-size:24px;
+}
+#normal{
+  display:none;
+  color:white;
+}
+@keyframes blink{
+  50%{opacity:.35}
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+  <div id="fake">
+    <h1>⚠ SYSTEM OVERLOAD ⚠</h1>
+    <div>Memory usage critical...</div>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="percent">0%</div>
+    <p id="status">Scanning system...</p>
+  </div>
+
+  <div id="normal">
+    <h1>😄 PRANK COMPLETE</h1>
+    <p>Don't worry! Nothing happened to your phone.</p>
+    <button onclick="location.reload()">Run Again</button>
+  </div>
+</div>
+
+<script>
+let progress = 0;
+
+const fill = document.getElementById("fill");
+const percent = document.getElementById("percent");
+const status = document.getElementById("status");
+const fake = document.getElementById("fake");
+const normal = document.getElementById("normal");
+
+const messages = [
+  "Scanning system...",
+  "Checking memory...",
+  "Loading emergency module...",
+  "Optimizing resources...",
+  "System responding...",
+  "Finalizing..."
+];
+
+const timer = setInterval(() => {
+  progress++;
+
+  fill.style.width = progress + "%";
+  percent.textContent = progress + "%";
+
+  if(progress % 20 === 0){
+    status.textContent =
+      messages[Math.floor(Math.random()*messages.length)];
+  }
+
+  if(progress >= 100){
+    clearInterval(timer);
+
+    setTimeout(() => {
+      fake.style.display = "none";
+      normal.style.display = "block";
+    }, 800);
+  }
+}, 150); // लगभग 15 seconds
+</script>
+
+</body>
+</html>
